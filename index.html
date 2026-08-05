@@ -1,0 +1,689 @@
+<!DOCTYPE html>
+<html lang="en" class="light" dir="ltr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AuraGifts | Personalized Gifts & Handcrafted Souvenir Store</title>
+  <meta name="description" content="Discover handcrafted souvenirs, custom engraved wooden keepsakes, photo gifts, and luxury hampers for every special occasion.">
+  
+  <!-- Favicon -->
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  
+  <!-- Tailwind CSS 3 CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          colors: {
+            coral: {
+              DEFAULT: '#FF6B6B',
+              hover: '#fa5252',
+            },
+            cream: {
+              DEFAULT: '#FFF8F0',
+              card: '#FFFFFF',
+            },
+            forest: {
+              DEFAULT: '#2F5D50',
+              dark: '#1E3E35',
+            }
+          }
+        }
+      }
+    }
+  </script>
+
+  <!-- FontAwesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  
+  <!-- Custom Stylesheet -->
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body class="bg-cream text-gray-800 dark:bg-gray-950 dark:text-gray-100 min-h-screen flex flex-col justify-between selection:bg-coral selection:text-white">
+
+  <!-- ================= STICKY HEADER ================= -->
+  <header class="sticky top-0 z-40 glass-header shadow-sm transition-all duration-300">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-20">
+        
+        <!-- Brand Logo -->
+        <a href="index.html" class="flex items-center gap-2.5 group">
+          <div class="w-11 h-11 rounded-2xl bg-gradient-to-tr from-coral to-amber-400 flex items-center justify-center shadow-md group-hover:scale-105 transition-transform">
+            <i class="fa-solid fa-gift text-white text-xl"></i>
+          </div>
+          <div class="flex flex-col">
+            <span class="font-heading font-extrabold text-2xl tracking-tight text-gray-900 dark:text-white leading-none">
+              Aura<span class="text-coral">Gifts</span>
+            </span>
+            <span class="text-[10px] tracking-widest text-forest dark:text-emerald-400 font-semibold uppercase">Souvenirs & Custom</span>
+          </div>
+        </a>
+
+        <!-- Desktop Navigation -->
+        <nav class="hidden md:flex items-center gap-6 xl:gap-8 text-sm font-semibold">
+          <a href="index.html" class="text-coral font-bold border-b-2 border-coral pb-1">Home 1</a>
+          <a href="index2.html" class="text-gray-600 dark:text-gray-300 hover:text-coral transition-colors">Home 2</a>
+          <a href="shop.html" class="text-gray-600 dark:text-gray-300 hover:text-coral transition-colors">Shop</a>
+          <a href="personalization.html" class="text-gray-600 dark:text-gray-300 hover:text-coral transition-colors">Personalization</a>
+          <a href="about.html" class="text-gray-600 dark:text-gray-300 hover:text-coral transition-colors">About</a>
+          <a href="contact.html" class="text-gray-600 dark:text-gray-300 hover:text-coral transition-colors">Contact</a>
+        </nav>
+
+        <!-- Right Header Action Utilities -->
+        <div class="flex items-center gap-3">
+          
+          <!-- Wishlist Trigger -->
+          <button class="wishlist-trigger-btn relative p-2.5 rounded-full hover:bg-gray-100 dark:hover:bg-gray-800 text-gray-700 dark:text-gray-200 transition-colors" title="Wishlist">
+            <i class="fa-regular fa-heart text-lg"></i>
+            <span class="wishlist-count-badge hidden absolute -top-1 -right-1 w-5 h-5 rounded-full bg-coral text-white text-[10px] font-bold flex items-center justify-center shadow-sm">0</span>
+          </button>
+
+          <!-- Cart Trigger -->
+          <button class="cart-trigger-btn relative p-2.5 rounded-full hover:bg-gray-100 dark:hover:bg-gray-800 text-gray-700 dark:text-gray-200 transition-colors" title="Cart">
+            <i class="fa-solid fa-bag-shopping text-lg"></i>
+            <span class="cart-count-badge hidden absolute -top-1 -right-1 w-5 h-5 rounded-full bg-forest text-white text-[10px] font-bold flex items-center justify-center shadow-sm">0</span>
+          </button>
+
+          <!-- Theme Toggle -->
+          <button class="theme-toggle-btn p-2.5 rounded-full hover:bg-gray-100 dark:hover:bg-gray-800 text-amber-500 dark:text-yellow-300 transition-colors" title="Toggle Theme">
+            <i class="fa-solid fa-sun dark:hidden text-lg"></i>
+            <i class="fa-solid fa-moon hidden dark:block text-lg"></i>
+          </button>
+
+          <!-- RTL Toggle -->
+          <button class="rtl-toggle-btn px-2.5 py-1 text-xs font-extrabold rounded-full bg-gray-100 dark:bg-gray-800 text-forest dark:text-emerald-400 hover:bg-coral hover:text-white transition-colors" title="Toggle Layout Direction">
+            RTL/LTR
+          </button>
+
+          <!-- Sign Up CTA Button -->
+          <a href="signup.html" class="hidden sm:inline-flex btn-coral px-5 py-2 text-xs font-bold shadow-md hover:scale-105 transition-all">
+            Sign Up
+          </a>
+
+          <!-- Mobile Hamburger Menu Button -->
+          <button id="mobile-menu-btn" class="md:hidden p-2.5 rounded-full hover:bg-gray-100 dark:hover:bg-gray-800 text-gray-700 dark:text-gray-200">
+            <i class="fa-solid fa-bars text-xl"></i>
+          </button>
+
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Mobile Slide-over Drawer -->
+  <div id="mobile-drawer" class="fixed inset-0 z-50 transform translate-x-full transition-transform duration-300 ease-in-out md:hidden">
+    <div class="fixed inset-0 bg-black/40 backdrop-blur-sm" id="close-mobile-menu"></div>
+    <div class="relative ml-auto w-4/5 max-w-sm h-full bg-white dark:bg-gray-900 shadow-2xl p-6 flex flex-col justify-between">
+      <div>
+        <div class="flex items-center justify-between mb-8 pb-4 border-b border-gray-100 dark:border-gray-800">
+          <div class="flex items-center gap-2">
+            <i class="fa-solid fa-gift text-coral text-2xl"></i>
+            <span class="font-heading font-bold text-xl text-gray-900 dark:text-white">AuraGifts</span>
+          </div>
+          <button class="p-2 text-gray-500 hover:text-gray-900 dark:hover:text-white">
+            <i class="fa-solid fa-xmark text-xl"></i>
+          </button>
+        </div>
+        <nav class="flex flex-col gap-4 text-base font-semibold">
+          <a href="index.html" class="text-coral flex items-center gap-3 p-2 rounded-xl bg-coral/10">
+            <i class="fa-solid fa-house"></i> Home
+          </a>
+          <a href="shop.html" class="text-gray-700 dark:text-gray-200 flex items-center gap-3 p-2 rounded-xl hover:bg-gray-100 dark:hover:bg-gray-800">
+            <i class="fa-solid fa-store"></i> Shop Catalog
+          </a>
+          <a href="personalization.html" class="text-gray-700 dark:text-gray-200 flex items-center gap-3 p-2 rounded-xl hover:bg-gray-100 dark:hover:bg-gray-800">
+            <i class="fa-solid fa-wand-magic-sparkles"></i> Custom Gifts
+          </a>
+          <a href="about.html" class="text-gray-700 dark:text-gray-200 flex items-center gap-3 p-2 rounded-xl hover:bg-gray-100 dark:hover:bg-gray-800">
+            <i class="fa-solid fa-circle-info"></i> About Us
+          </a>
+          <a href="contact.html" class="text-gray-700 dark:text-gray-200 flex items-center gap-3 p-2 rounded-xl hover:bg-gray-100 dark:hover:bg-gray-800">
+            <i class="fa-solid fa-envelope"></i> Contact Support
+          </a>
+        </nav>
+      </div>
+      <div class="pt-6 border-t border-gray-100 dark:border-gray-800 space-y-3">
+        <a href="login.html" class="w-full btn-outline-forest py-2.5 text-center text-sm font-semibold rounded-full block">Log In</a>
+        <a href="signup.html" class="w-full btn-coral py-2.5 text-center text-sm font-semibold rounded-full block">Sign Up</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- MAIN CONTENT -->
+  <main class="flex-grow">
+
+    <!-- ================= 1. HERO SECTION ================= -->
+    <section class="relative py-12 md:py-20 overflow-hidden bg-gradient-to-b from-cream via-coral/5 to-cream dark:from-gray-950 dark:via-gray-900 dark:to-gray-950">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+          
+          <!-- Left Text Content -->
+          <div class="lg:col-span-7 space-y-6 text-center lg:text-left">
+            <div class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-coral/15 text-coral font-bold text-xs uppercase tracking-wider">
+              <i class="fa-solid fa-sparkles"></i> Handcrafted & Custom Made Keepsakes
+            </div>
+            <h1 class="font-heading font-black text-4xl sm:text-5xl lg:text-6xl text-gray-900 dark:text-white leading-tight">
+              Turn Special Moments into <span class="text-transparent bg-clip-text bg-gradient-to-r from-coral to-amber-500">Unforgettable</span> Gifts
+            </h1>
+            <p class="text-base sm:text-lg text-gray-600 dark:text-gray-300 max-w-2xl mx-auto lg:mx-0 leading-relaxed">
+              Explore bespoke engraved wooden boxes, custom photo frames, luxury festive hampers, and artisanal souvenirs crafted to bring pure joy to your loved ones.
+            </p>
+            <div class="flex flex-wrap items-center justify-center lg:justify-start gap-4 pt-2">
+              <a href="shop.html" class="btn-coral text-base font-bold px-8 py-3.5 shadow-lg shadow-coral/30">
+                <i class="fa-solid fa-bag-shopping"></i> Shop Now
+              </a>
+              <a href="personalization.html" class="btn-outline-forest text-base font-bold px-8 py-3.5">
+                <i class="fa-solid fa-wand-magic-sparkles"></i> Customize Gift
+              </a>
+            </div>
+
+            <!-- Stats Badge Bar -->
+            <div class="pt-8 grid grid-cols-3 gap-4 border-t border-gray-200/60 dark:border-gray-800 max-w-lg mx-auto lg:mx-0">
+              <div>
+                <span class="block font-heading font-extrabold text-2xl md:text-3xl text-forest dark:text-emerald-400">12,500+</span>
+                <span class="text-xs text-gray-500 dark:text-gray-400 font-medium">Gifts Delivered</span>
+              </div>
+              <div>
+                <span class="block font-heading font-extrabold text-2xl md:text-3xl text-coral">4.9/5</span>
+                <span class="text-xs text-gray-500 dark:text-gray-400 font-medium">Customer Rating</span>
+              </div>
+              <div>
+                <span class="block font-heading font-extrabold text-2xl md:text-3xl text-forest dark:text-emerald-400">100%</span>
+                <span class="text-xs text-gray-500 dark:text-gray-400 font-medium">Handmade Guarantee</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right Hero Visual Banner -->
+          <div class="lg:col-span-5 relative">
+            <div class="relative mx-auto max-w-md lg:max-w-none">
+              <!-- Backdrop Decorative Circle -->
+              <div class="absolute -inset-4 bg-gradient-to-r from-coral/30 to-forest/30 rounded-3xl blur-2xl opacity-70 animate-pulse-subtle"></div>
+              
+              <!-- Main Hero Image Card -->
+              <div class="relative rounded-3xl overflow-hidden shadow-2xl border-4 border-white dark:border-gray-800">
+                <img src="images/hero_banner.png" alt="Personalized Gift Hampers & Souvenirs" class="w-full h-[420px] object-cover hover:scale-105 transition-transform duration-700">
+                
+                <!-- Floating Card Overlay -->
+                <div class="absolute bottom-6 left-6 right-6 glass-panel p-4 rounded-2xl flex items-center justify-between border border-white/40 shadow-lg animate-float">
+                  <div class="flex items-center gap-3">
+                    <div class="w-10 h-10 rounded-full bg-coral text-white flex items-center justify-center font-bold text-lg">
+                      <i class="fa-solid fa-ribbon"></i>
+                    </div>
+                    <div>
+                      <h4 class="text-xs font-bold text-gray-900 dark:text-white">Free Premium Gift Box</h4>
+                      <p class="text-[10px] text-gray-500 dark:text-gray-300">Complimentary velvet packaging on orders over $50</p>
+                    </div>
+                  </div>
+                  <span class="badge-coral text-[10px]">Free Gift</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+
+    <!-- ================= 2. FEATURED CATEGORIES ================= -->
+    <section class="py-16 bg-white dark:bg-gray-900">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        
+        <div class="text-center max-w-2xl mx-auto mb-12">
+          <span class="badge-forest mb-2 inline-block">Curated Collections</span>
+          <h2 class="font-heading font-extrabold text-3xl sm:text-4xl text-gray-900 dark:text-white">Shop by Occasion</h2>
+          <p class="text-sm text-gray-500 dark:text-gray-400 mt-2">Discover handpicked gift collections tailored for life’s most cherished celebrations.</p>
+        </div>
+
+        <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-6">
+          
+          <!-- Category 1: Birthday -->
+          <a href="shop.html?category=Birthday" class="group glass-panel rounded-3xl p-5 text-center card-hover flex flex-col items-center border border-gray-100 dark:border-gray-800">
+            <div class="w-16 h-16 rounded-2xl bg-coral/10 text-coral flex items-center justify-center text-2xl mb-4 group-hover:bg-coral group-hover:text-white transition-all">
+              <i class="fa-solid fa-cake-candles"></i>
+            </div>
+            <h3 class="font-bold text-sm text-gray-900 dark:text-white font-heading">Birthday</h3>
+            <span class="text-xs text-gray-400 mt-1">45 Items</span>
+          </a>
+
+          <!-- Category 2: Anniversary -->
+          <a href="shop.html?category=Anniversary" class="group glass-panel rounded-3xl p-5 text-center card-hover flex flex-col items-center border border-gray-100 dark:border-gray-800">
+            <div class="w-16 h-16 rounded-2xl bg-rose-500/10 text-rose-500 flex items-center justify-center text-2xl mb-4 group-hover:bg-rose-500 group-hover:text-white transition-all">
+              <i class="fa-solid fa-heart"></i>
+            </div>
+            <h3 class="font-bold text-sm text-gray-900 dark:text-white font-heading">Anniversary</h3>
+            <span class="text-xs text-gray-400 mt-1">32 Items</span>
+          </a>
+
+          <!-- Category 3: Wedding -->
+          <a href="shop.html?category=Wedding" class="group glass-panel rounded-3xl p-5 text-center card-hover flex flex-col items-center border border-gray-100 dark:border-gray-800">
+            <div class="w-16 h-16 rounded-2xl bg-amber-500/10 text-amber-500 flex items-center justify-center text-2xl mb-4 group-hover:bg-amber-500 group-hover:text-white transition-all">
+              <i class="fa-solid fa-champagne-glasses"></i>
+            </div>
+            <h3 class="font-bold text-sm text-gray-900 dark:text-white font-heading">Wedding</h3>
+            <span class="text-xs text-gray-400 mt-1">28 Items</span>
+          </a>
+
+          <!-- Category 4: Festival -->
+          <a href="shop.html?category=Festival" class="group glass-panel rounded-3xl p-5 text-center card-hover flex flex-col items-center border border-gray-100 dark:border-gray-800">
+            <div class="w-16 h-16 rounded-2xl bg-forest/10 text-forest dark:text-emerald-400 flex items-center justify-center text-2xl mb-4 group-hover:bg-forest group-hover:text-white transition-all">
+              <i class="fa-solid fa-sleigh"></i>
+            </div>
+            <h3 class="font-bold text-sm text-gray-900 dark:text-white font-heading">Festival</h3>
+            <span class="text-xs text-gray-400 mt-1">50+ Items</span>
+          </a>
+
+          <!-- Category 5: Corporate -->
+          <a href="shop.html?category=Corporate" class="group glass-panel rounded-3xl p-5 text-center card-hover flex flex-col items-center border border-gray-100 dark:border-gray-800">
+            <div class="w-16 h-16 rounded-2xl bg-blue-500/10 text-blue-500 flex items-center justify-center text-2xl mb-4 group-hover:bg-blue-500 group-hover:text-white transition-all">
+              <i class="fa-solid fa-briefcase"></i>
+            </div>
+            <h3 class="font-bold text-sm text-gray-900 dark:text-white font-heading">Corporate</h3>
+            <span class="text-xs text-gray-400 mt-1">20 Items</span>
+          </a>
+
+          <!-- Category 6: Souvenirs -->
+          <a href="shop.html?category=Souvenirs" class="group glass-panel rounded-3xl p-5 text-center card-hover flex flex-col items-center border border-gray-100 dark:border-gray-800">
+            <div class="w-16 h-16 rounded-2xl bg-purple-500/10 text-purple-500 flex items-center justify-center text-2xl mb-4 group-hover:bg-purple-500 group-hover:text-white transition-all">
+              <i class="fa-solid fa-monument"></i>
+            </div>
+            <h3 class="font-bold text-sm text-gray-900 dark:text-white font-heading">Souvenirs</h3>
+            <span class="text-xs text-gray-400 mt-1">60+ Items</span>
+          </a>
+
+        </div>
+      </div>
+    </section>
+
+
+    <!-- ================= 3. BEST SELLING GIFTS ================= -->
+    <section class="py-16 bg-cream/50 dark:bg-gray-950">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        
+        <div class="flex flex-col md:flex-row items-start md:items-end justify-between mb-12">
+          <div>
+            <span class="badge-coral mb-2 inline-block">Trending Favorites</span>
+            <h2 class="font-heading font-extrabold text-3xl sm:text-4xl text-gray-900 dark:text-white">Best Selling Gifts</h2>
+          </div>
+          <a href="shop.html" class="mt-4 md:mt-0 text-sm font-bold text-coral hover:underline flex items-center gap-2">
+            View All Products <i class="fa-solid fa-arrow-right text-xs"></i>
+          </a>
+        </div>
+
+        <!-- Rendered dynamically by main.js -->
+        <div id="featured-products-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8">
+          <!-- JS fills product cards here -->
+        </div>
+
+      </div>
+    </section>
+
+
+    <!-- ================= 4. PERSONALIZATION SERVICES SHOWCASE ================= -->
+    <section class="py-20 bg-white dark:bg-gray-900 relative overflow-hidden">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+          
+          <div class="lg:col-span-6 space-y-6">
+            <span class="badge-forest">Bespoke Craftsmanship</span>
+            <h2 class="font-heading font-black text-3xl sm:text-4xl lg:text-5xl text-gray-900 dark:text-white leading-tight">
+              Make It Uniquely Yours With <span class="text-coral">Custom Personalization</span>
+            </h2>
+            <p class="text-gray-600 dark:text-gray-300 text-base leading-relaxed">
+              We specialize in custom hand engraving, high-resolution photo printing, personalized wooden inscriptions, and tailor-made velvet hamper packaging.
+            </p>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-6 pt-4">
+              
+              <!-- Feature 1 -->
+              <div class="flex items-start gap-4 p-4 rounded-2xl bg-cream dark:bg-gray-800 border border-gray-100 dark:border-gray-700">
+                <div class="w-12 h-12 rounded-xl bg-coral/15 text-coral flex items-center justify-center text-xl shrink-0">
+                  <i class="fa-solid fa-pen-nib"></i>
+                </div>
+                <div>
+                  <h4 class="font-bold text-sm text-gray-900 dark:text-white font-heading">Laser Engraving</h4>
+                  <p class="text-xs text-gray-500 dark:text-gray-400 mt-1">Names, dates, & quotes etched on wood or glass.</p>
+                </div>
+              </div>
+
+              <!-- Feature 2 -->
+              <div class="flex items-start gap-4 p-4 rounded-2xl bg-cream dark:bg-gray-800 border border-gray-100 dark:border-gray-700">
+                <div class="w-12 h-12 rounded-xl bg-forest/15 text-forest dark:text-emerald-400 flex items-center justify-center text-xl shrink-0">
+                  <i class="fa-solid fa-image"></i>
+                </div>
+                <div>
+                  <h4 class="font-bold text-sm text-gray-900 dark:text-white font-heading">Photo Printing</h4>
+                  <p class="text-xs text-gray-500 dark:text-gray-400 mt-1">High-definition UV photo printing on acrylic & mugs.</p>
+                </div>
+              </div>
+
+              <!-- Feature 3 -->
+              <div class="flex items-start gap-4 p-4 rounded-2xl bg-cream dark:bg-gray-800 border border-gray-100 dark:border-gray-700">
+                <div class="w-12 h-12 rounded-xl bg-amber-500/15 text-amber-500 flex items-center justify-center text-xl shrink-0">
+                  <i class="fa-solid fa-box-open"></i>
+                </div>
+                <div>
+                  <h4 class="font-bold text-sm text-gray-900 dark:text-white font-heading">Custom Gift Boxes</h4>
+                  <p class="text-xs text-gray-500 dark:text-gray-400 mt-1">Tailored dimensions and velvet linings.</p>
+                </div>
+              </div>
+
+              <!-- Feature 4 -->
+              <div class="flex items-start gap-4 p-4 rounded-2xl bg-cream dark:bg-gray-800 border border-gray-100 dark:border-gray-700">
+                <div class="w-12 h-12 rounded-xl bg-purple-500/15 text-purple-500 flex items-center justify-center text-xl shrink-0">
+                  <i class="fa-solid fa-gift"></i>
+                </div>
+                <div>
+                  <h4 class="font-bold text-sm text-gray-900 dark:text-white font-heading">Premium Wrapping</h4>
+                  <p class="text-xs text-gray-500 dark:text-gray-400 mt-1">Silk ribbon, dried flowers & custom wax seals.</p>
+                </div>
+              </div>
+
+            </div>
+
+            <div class="pt-4">
+              <a href="personalization.html" class="btn-coral font-bold px-8 py-3.5">
+                Request Custom Personalization <i class="fa-solid fa-wand-magic-sparkles ml-2"></i>
+              </a>
+            </div>
+
+          </div>
+
+          <!-- Right Showcase Image Grid -->
+          <div class="lg:col-span-6 grid grid-cols-2 gap-4">
+            <div class="rounded-3xl overflow-hidden shadow-lg h-64 border-2 border-white dark:border-gray-800">
+              <img src="images/craftsmanship.png" alt="Engraving Process" class="w-full h-full object-cover hover:scale-105 transition-transform duration-500">
+            </div>
+            <div class="rounded-3xl overflow-hidden shadow-lg h-64 border-2 border-white dark:border-gray-800 mt-8">
+              <img src="images/gift_wrapping.png" alt="Luxury Gift Wrapping" class="w-full h-full object-cover hover:scale-105 transition-transform duration-500">
+            </div>
+          </div>
+
+        </div>
+
+      </div>
+    </section>
+
+
+    <!-- ================= 5. WHY CHOOSE US ================= -->
+    <section class="py-16 bg-cream/70 dark:bg-gray-950">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        
+        <div class="text-center max-w-2xl mx-auto mb-14">
+          <span class="badge-coral mb-2 inline-block">Our Promises</span>
+          <h2 class="font-heading font-extrabold text-3xl sm:text-4xl text-gray-900 dark:text-white">Why Customers Choose AuraGifts</h2>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8">
+          
+          <div class="glass-panel rounded-3xl p-8 card-hover border border-gray-100 dark:border-gray-800 text-center">
+            <div class="w-16 h-16 mx-auto mb-6 rounded-2xl bg-coral/10 text-coral flex items-center justify-center text-2xl">
+              <i class="fa-solid fa-award"></i>
+            </div>
+            <h3 class="font-bold text-lg text-gray-900 dark:text-white font-heading mb-2">Premium Quality</h3>
+            <p class="text-sm text-gray-500 dark:text-gray-400">Crafted from top-tier mahogany, crystal, and genuine leather to ensure lasting keepsake beauty.</p>
+          </div>
+
+          <div class="glass-panel rounded-3xl p-8 card-hover border border-gray-100 dark:border-gray-800 text-center">
+            <div class="w-16 h-16 mx-auto mb-6 rounded-2xl bg-forest/10 text-forest dark:text-emerald-400 flex items-center justify-center text-2xl">
+              <i class="fa-solid fa-hands-holding-child"></i>
+            </div>
+            <h3 class="font-bold text-lg text-gray-900 dark:text-white font-heading mb-2">100% Handmade</h3>
+            <p class="text-sm text-gray-500 dark:text-gray-400">Every single product is hand-finished by master local artisans with deep attention to detail.</p>
+          </div>
+
+          <div class="glass-panel rounded-3xl p-8 card-hover border border-gray-100 dark:border-gray-800 text-center">
+            <div class="w-16 h-16 mx-auto mb-6 rounded-2xl bg-amber-500/10 text-amber-500 flex items-center justify-center text-2xl">
+              <i class="fa-solid fa-truck-fast"></i>
+            </div>
+            <h3 class="font-bold text-lg text-gray-900 dark:text-white font-heading mb-2">Fast Express Delivery</h3>
+            <p class="text-sm text-gray-500 dark:text-gray-400">Insured express shipping worldwide with real-time tracking on all customized gifts.</p>
+          </div>
+
+          <div class="glass-panel rounded-3xl p-8 card-hover border border-gray-100 dark:border-gray-800 text-center">
+            <div class="w-16 h-16 mx-auto mb-6 rounded-2xl bg-blue-500/10 text-blue-500 flex items-center justify-center text-2xl">
+              <i class="fa-solid fa-shield-halved"></i>
+            </div>
+            <h3 class="font-bold text-lg text-gray-900 dark:text-white font-heading mb-2">Secure Payment</h3>
+            <p class="text-sm text-gray-500 dark:text-gray-400">256-bit encrypted checkout with support for all major credit cards, Apple Pay, & PayPal.</p>
+          </div>
+
+          <div class="glass-panel rounded-3xl p-8 card-hover border border-gray-100 dark:border-gray-800 text-center">
+            <div class="w-16 h-16 mx-auto mb-6 rounded-2xl bg-purple-500/10 text-purple-500 flex items-center justify-center text-2xl">
+              <i class="fa-solid fa-compass-drafting"></i>
+            </div>
+            <h3 class="font-bold text-lg text-gray-900 dark:text-white font-heading mb-2">Custom Engraving</h3>
+            <p class="text-sm text-gray-500 dark:text-gray-400">Preview your personalized names, dates, or messages live before we start hand-carving.</p>
+          </div>
+
+          <div class="glass-panel rounded-3xl p-8 card-hover border border-gray-100 dark:border-gray-800 text-center">
+            <div class="w-16 h-16 mx-auto mb-6 rounded-2xl bg-rose-500/10 text-rose-500 flex items-center justify-center text-2xl">
+              <i class="fa-solid fa-headset"></i>
+            </div>
+            <h3 class="font-bold text-lg text-gray-900 dark:text-white font-heading mb-2">Easy Support</h3>
+            <p class="text-sm text-gray-500 dark:text-gray-400">Friendly 24/7 customer support via live chat, email, or direct WhatsApp assistance.</p>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+
+    <!-- ================= 6. CUSTOMER REVIEWS SLIDER ================= -->
+    <section class="py-20 bg-white dark:bg-gray-900 overflow-hidden">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        
+        <div class="flex flex-col md:flex-row items-start md:items-end justify-between mb-12">
+          <div>
+            <span class="badge-forest mb-2 inline-block">Love Notes</span>
+            <h2 class="font-heading font-extrabold text-3xl sm:text-4xl text-gray-900 dark:text-white">What Our Customers Say</h2>
+          </div>
+          <div class="flex gap-3 mt-4 md:mt-0">
+            <button id="prev-testimonial" class="w-11 h-11 rounded-full bg-cream dark:bg-gray-800 text-gray-700 dark:text-gray-200 flex items-center justify-center hover:bg-coral hover:text-white transition-all shadow-sm">
+              <i class="fa-solid fa-arrow-left"></i>
+            </button>
+            <button id="next-testimonial" class="w-11 h-11 rounded-full bg-cream dark:bg-gray-800 text-gray-700 dark:text-gray-200 flex items-center justify-center hover:bg-coral hover:text-white transition-all shadow-sm">
+              <i class="fa-solid fa-arrow-right"></i>
+            </button>
+          </div>
+        </div>
+
+        <div id="testimonial-slider">
+          <!-- Populated by JS -->
+        </div>
+
+      </div>
+    </section>
+
+
+    <!-- ================= 7. NEWSLETTER SECTION ================= -->
+    <section class="py-16 bg-gradient-to-r from-forest to-forest-dark text-white relative overflow-hidden">
+      <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 text-center relative z-10">
+        <div class="w-16 h-16 mx-auto mb-6 rounded-full bg-white/10 flex items-center justify-center text-3xl">
+          <i class="fa-solid fa-envelope-open-text text-coral"></i>
+        </div>
+        <h2 class="font-heading font-extrabold text-3xl sm:text-4xl mb-4">Get 15% Off Your First Personalized Order</h2>
+        <p class="text-emerald-100 text-sm sm:text-base max-w-xl mx-auto mb-8">Subscribe to our newsletter for exclusive discounts, festive gift ideas, and new artisan product drops.</p>
+
+        <form class="newsletter-form flex flex-col sm:flex-row gap-3 max-w-md mx-auto">
+          <input type="email" required placeholder="Enter your email address" class="px-5 py-3.5 rounded-full bg-white/10 text-white placeholder-emerald-200/70 border border-white/20 focus:outline-none focus:bg-white focus:text-gray-900 text-sm flex-1">
+          <button type="submit" class="btn-coral font-bold py-3.5 px-8 text-sm">
+            Subscribe <i class="fa-solid fa-paper-plane text-xs ml-1"></i>
+          </button>
+        </form>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ================= FOOTER ================= -->
+  <footer class="bg-gray-900 text-gray-300 pt-16 pb-8 border-t border-gray-800">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-10 pb-12 border-b border-gray-800">
+        
+        <!-- Brand & Address Column -->
+        <div class="lg:col-span-2 space-y-4">
+          <div class="flex items-center gap-2.5">
+            <div class="w-10 h-10 rounded-xl bg-coral flex items-center justify-center text-white">
+              <i class="fa-solid fa-gift text-lg"></i>
+            </div>
+            <span class="font-heading font-extrabold text-2xl text-white">Aura<span class="text-coral">Gifts</span></span>
+          </div>
+          <p class="text-xs text-gray-400 leading-relaxed max-w-sm">
+            AuraGifts is a boutique studio creating handcrafted personalized gifts, custom engravings, and authentic souvenirs that capture life’s milestone moments.
+          </p>
+          <div class="space-y-2 text-xs text-gray-400 pt-2">
+            <p><i class="fa-solid fa-location-dot text-coral w-5"></i> 742 Artisan Boulevard, Creative District, NY 10012</p>
+            <p><i class="fa-solid fa-phone text-coral w-5"></i> +1 (800) 555-GIFT / +1 (800) 555-4438</p>
+            <p><i class="fa-solid fa-envelope text-coral w-5"></i> support@auragifts.com</p>
+            <p><i class="fa-solid fa-clock text-coral w-5"></i> Mon - Sat: 9:00 AM - 8:00 PM EST</p>
+          </div>
+        </div>
+
+        <!-- Quick Links -->
+        <div>
+          <h4 class="font-heading font-bold text-white text-sm mb-4 uppercase tracking-wider">Quick Links</h4>
+          <ul class="space-y-2.5 text-xs">
+            <li><a href="index.html" class="hover:text-coral transition-colors">Home</a></li>
+            <li><a href="shop.html" class="hover:text-coral transition-colors">Shop Catalog</a></li>
+            <li><a href="personalization.html" class="hover:text-coral transition-colors">Personalization Services</a></li>
+            <li><a href="about.html" class="hover:text-coral transition-colors">Our Story & Mission</a></li>
+            <li><a href="contact.html" class="hover:text-coral transition-colors">Contact Support</a></li>
+          </ul>
+        </div>
+
+        <!-- Gift Categories -->
+        <div>
+          <h4 class="font-heading font-bold text-white text-sm mb-4 uppercase tracking-wider">Gift Categories</h4>
+          <ul class="space-y-2.5 text-xs">
+            <li><a href="shop.html?category=Birthday" class="hover:text-coral transition-colors">Birthday Gifts</a></li>
+            <li><a href="shop.html?category=Anniversary" class="hover:text-coral transition-colors">Anniversary Gifts</a></li>
+            <li><a href="shop.html?category=Wedding" class="hover:text-coral transition-colors">Wedding Hampers</a></li>
+            <li><a href="shop.html?category=Festival" class="hover:text-coral transition-colors">Festival Collections</a></li>
+            <li><a href="shop.html?category=Souvenirs" class="hover:text-coral transition-colors">Handmade Souvenirs</a></li>
+          </ul>
+        </div>
+
+        <!-- Social Media & Business Hours -->
+        <div>
+          <h4 class="font-heading font-bold text-white text-sm mb-4 uppercase tracking-wider">Connect With Us</h4>
+          <div class="flex gap-3 mb-6">
+            <a href="#" class="w-9 h-9 rounded-full bg-gray-800 text-gray-300 flex items-center justify-center hover:bg-coral hover:text-white transition-colors">
+              <i class="fa-brands fa-facebook-f text-xs"></i>
+            </a>
+            <a href="#" class="w-9 h-9 rounded-full bg-gray-800 text-gray-300 flex items-center justify-center hover:bg-coral hover:text-white transition-colors">
+              <i class="fa-brands fa-instagram text-xs"></i>
+            </a>
+            <a href="#" class="w-9 h-9 rounded-full bg-gray-800 text-gray-300 flex items-center justify-center hover:bg-coral hover:text-white transition-colors">
+              <i class="fa-brands fa-pinterest-p text-xs"></i>
+            </a>
+            <a href="#" class="w-9 h-9 rounded-full bg-gray-800 text-gray-300 flex items-center justify-center hover:bg-coral hover:text-white transition-colors">
+              <i class="fa-brands fa-youtube text-xs"></i>
+            </a>
+          </div>
+          <p class="text-[11px] text-gray-500">Need help customizing an order? Chat with our artisan team live on WhatsApp.</p>
+        </div>
+
+      </div>
+
+      <!-- Copyright Bottom Bar -->
+      <div class="pt-8 flex flex-col sm:flex-row items-center justify-between text-xs text-gray-500 gap-4">
+        <p>&copy; 2026 AuraGifts Inc. All rights reserved.</p>
+        <div class="flex gap-6">
+          <a href="#" class="hover:underline">Privacy Policy</a>
+          <a href="#" class="hover:underline">Terms of Service</a>
+          <a href="#" class="hover:underline">Shipping & Returns</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ================= CART DRAWERS & MODALS ================= -->
+
+  <!-- Cart Slide-Over Drawer -->
+  <div id="cart-drawer" class="hidden fixed inset-0 z-50 overflow-hidden">
+    <div class="absolute inset-0 bg-black/40 backdrop-blur-sm" id="close-cart-drawer"></div>
+    <div class="fixed inset-y-0 right-0 max-w-full flex pl-10">
+      <div class="w-screen max-w-md bg-white dark:bg-gray-900 shadow-2xl p-6 flex flex-col justify-between">
+        <div>
+          <div class="flex items-center justify-between pb-4 border-b border-gray-100 dark:border-gray-800">
+            <div class="flex items-center gap-2">
+              <i class="fa-solid fa-bag-shopping text-coral text-xl"></i>
+              <h3 class="font-heading font-bold text-lg text-gray-900 dark:text-white">Shopping Cart</h3>
+            </div>
+            <button onclick="document.getElementById('cart-drawer').classList.add('hidden')" class="text-gray-400 hover:text-gray-600 dark:hover:text-gray-200">
+              <i class="fa-solid fa-xmark text-lg"></i>
+            </button>
+          </div>
+          <div id="cart-items-container" class="mt-4 max-h-[60vh] overflow-y-auto space-y-4 pr-2">
+            <!-- Rendered by JS -->
+          </div>
+        </div>
+        
+        <div class="pt-6 border-t border-gray-100 dark:border-gray-800 space-y-4">
+          <div class="flex justify-between text-sm">
+            <span class="text-gray-500 dark:text-gray-400">Subtotal</span>
+            <span id="cart-subtotal" class="font-bold text-gray-900 dark:text-white">$0.00</span>
+          </div>
+          <div class="flex justify-between text-base font-extrabold">
+            <span class="text-gray-900 dark:text-white">Total</span>
+            <span id="cart-total" class="text-coral">$0.00</span>
+          </div>
+          <button onclick="alert('Proceeding to Checkout demo!')" class="w-full btn-coral py-3 font-bold text-center block">
+            Checkout Now <i class="fa-solid fa-lock text-xs ml-1"></i>
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Wishlist Slide-Over Drawer -->
+  <div id="wishlist-drawer" class="hidden fixed inset-0 z-50 overflow-hidden">
+    <div class="absolute inset-0 bg-black/40 backdrop-blur-sm" id="close-wishlist-drawer"></div>
+    <div class="fixed inset-y-0 right-0 max-w-full flex pl-10">
+      <div class="w-screen max-w-md bg-white dark:bg-gray-900 shadow-2xl p-6 flex flex-col justify-between">
+        <div>
+          <div class="flex items-center justify-between pb-4 border-b border-gray-100 dark:border-gray-800">
+            <div class="flex items-center gap-2">
+              <i class="fa-solid fa-heart text-coral text-xl"></i>
+              <h3 class="font-heading font-bold text-lg text-gray-900 dark:text-white">Your Saved Wishlist</h3>
+            </div>
+            <button onclick="document.getElementById('wishlist-drawer').classList.add('hidden')" class="text-gray-400 hover:text-gray-600 dark:hover:text-gray-200">
+              <i class="fa-solid fa-xmark text-lg"></i>
+            </button>
+          </div>
+          <div id="wishlist-items-container" class="mt-4 max-h-[70vh] overflow-y-auto space-y-4 pr-2">
+            <!-- Rendered by JS -->
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Quick View Modal -->
+  <div id="quick-view-modal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4">
+    <div class="fixed inset-0 bg-black/60 backdrop-blur-sm" id="close-quick-view"></div>
+    <div class="relative bg-white dark:bg-gray-900 rounded-3xl p-6 md:p-8 max-w-3xl w-full shadow-2xl z-10 border border-gray-100 dark:border-gray-800">
+      <button onclick="document.getElementById('quick-view-modal').classList.add('hidden')" class="absolute top-4 right-4 text-gray-400 hover:text-gray-600 dark:hover:text-gray-200 text-lg">
+        <i class="fa-solid fa-xmark"></i>
+      </button>
+      <div id="quick-view-content">
+        <!-- Rendered by JS -->
+      </div>
+    </div>
+  </div>
+
+  <!-- Floating Back To Top Button -->
+  <button id="back-to-top" class="fixed bottom-6 left-6 z-40 p-3.5 rounded-full bg-forest text-white shadow-xl opacity-0 pointer-events-none hover:bg-coral transition-all">
+    <i class="fa-solid fa-arrow-up"></i>
+  </button>
+
+  <!-- Scripts -->
+  <script src="js/products.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>

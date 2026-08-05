@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="en" class="light" dir="ltr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>About Our Studio | AuraGifts</title>
+  <meta name="description" content="Learn about AuraGifts story, our team of master artisans, handcrafting process, and commitment to memorable customized gifts.">
+  
+  <!-- Favicon -->
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          colors: {
+            coral: { DEFAULT: '#FF6B6B', hover: '#fa5252' },
+            cream: { DEFAULT: '#FFF8F0', card: '#FFFFFF' },
+            forest: { DEFAULT: '#2F5D50', dark: '#1E3E35' }
+          }
+        }
+      }
+    }
+  </script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body class="bg-cream text-gray-800 dark:bg-gray-950 dark:text-gray-100 min-h-screen flex flex-col justify-between selection:bg-coral selection:text-white">
+
+  <!-- STICKY HEADER -->
+  <header class="sticky top-0 z-40 glass-header shadow-sm">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-20">
+        <a href="index.html" class="flex items-center gap-2.5 group">
+          <div class="w-11 h-11 rounded-2xl bg-gradient-to-tr from-coral to-amber-400 flex items-center justify-center shadow-md group-hover:scale-105 transition-transform">
+            <i class="fa-solid fa-gift text-white text-xl"></i>
+          </div>
+          <div class="flex flex-col">
+            <span class="font-heading font-extrabold text-2xl tracking-tight text-gray-900 dark:text-white leading-none">Aura<span class="text-coral">Gifts</span></span>
+            <span class="text-[10px] tracking-widest text-forest dark:text-emerald-400 font-semibold uppercase">Souvenirs & Custom</span>
+          </div>
+        </a>
+
+        <nav class="hidden md:flex items-center gap-6 xl:gap-8 text-sm font-semibold">
+          <a href="index.html" class="text-gray-600 dark:text-gray-300 hover:text-coral transition-colors">Home 1</a>
+          <a href="index2.html" class="text-gray-600 dark:text-gray-300 hover:text-coral transition-colors">Home 2</a>
+          <a href="shop.html" class="text-gray-600 dark:text-gray-300 hover:text-coral transition-colors">Shop</a>
+          <a href="personalization.html" class="text-gray-600 dark:text-gray-300 hover:text-coral transition-colors">Personalization</a>
+          <a href="about.html" class="text-coral font-bold border-b-2 border-coral pb-1">About</a>
+          <a href="contact.html" class="text-gray-600 dark:text-gray-300 hover:text-coral transition-colors">Contact</a>
+        </nav>
+
+        <div class="flex items-center gap-3">
+          <button class="wishlist-trigger-btn relative p-2.5 rounded-full hover:bg-gray-100 dark:hover:bg-gray-800 text-gray-700 dark:text-gray-200">
+            <i class="fa-regular fa-heart text-lg"></i>
+            <span class="wishlist-count-badge hidden absolute -top-1 -right-1 w-5 h-5 rounded-full bg-coral text-white text-[10px] font-bold flex items-center justify-center">0</span>
+          </button>
+          <button class="cart-trigger-btn relative p-2.5 rounded-full hover:bg-gray-100 dark:hover:bg-gray-800 text-gray-700 dark:text-gray-200">
+            <i class="fa-solid fa-bag-shopping text-lg"></i>
+            <span class="cart-count-badge hidden absolute -top-1 -right-1 w-5 h-5 rounded-full bg-forest text-white text-[10px] font-bold flex items-center justify-center">0</span>
+          </button>
+          <button class="theme-toggle-btn p-2.5 rounded-full hover:bg-gray-100 dark:hover:bg-gray-800 text-amber-500 dark:text-yellow-300">
+            <i class="fa-solid fa-sun dark:hidden text-lg"></i>
+            <i class="fa-solid fa-moon hidden dark:block text-lg"></i>
+          </button>
+          <button class="rtl-toggle-btn px-2.5 py-1 text-xs font-extrabold rounded-full bg-gray-100 dark:bg-gray-800 text-forest dark:text-emerald-400">RTL/LTR</button>
+          <a href="signup.html" class="hidden sm:inline-flex btn-coral px-5 py-2 text-xs font-bold shadow-md hover:scale-105 transition-all">
+            Sign Up
+          </a>
+          <button id="mobile-menu-btn" class="md:hidden p-2.5 rounded-full hover:bg-gray-100 dark:hover:bg-gray-800"><i class="fa-solid fa-bars text-xl"></i></button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Mobile Drawer -->
+  <div id="mobile-drawer" class="fixed inset-0 z-50 transform translate-x-full transition-transform duration-300 md:hidden">
+    <div class="fixed inset-0 bg-black/40 backdrop-blur-sm" id="close-mobile-menu"></div>
+    <div class="relative ml-auto w-4/5 max-w-sm h-full bg-white dark:bg-gray-900 shadow-2xl p-6 flex flex-col justify-between">
+      <div>
+        <div class="flex items-center justify-between mb-8 pb-4 border-b border-gray-100 dark:border-gray-800">
+          <div class="flex items-center gap-2"><i class="fa-solid fa-gift text-coral text-2xl"></i><span class="font-heading font-bold text-xl">AuraGifts</span></div>
+        </div>
+        <nav class="flex flex-col gap-4 text-base font-semibold">
+          <a href="index.html" class="p-2 rounded-xl">Home</a>
+          <a href="shop.html" class="p-2 rounded-xl">Shop Catalog</a>
+          <a href="personalization.html" class="p-2 rounded-xl">Custom Gifts</a>
+          <a href="about.html" class="text-coral p-2 rounded-xl bg-coral/10">About Us</a>
+          <a href="contact.html" class="p-2 rounded-xl">Contact Support</a>
+        </nav>
+      </div>
+    </div>
+  </div>
+
+  <main class="flex-grow">
+    
+    <!-- 1. STORE STORY HERO -->
+    <section class="py-16 bg-gradient-to-b from-cream via-coral/10 to-cream dark:from-gray-950 dark:via-gray-900 dark:to-gray-950">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+          
+          <div class="lg:col-span-6 space-y-6">
+            <span class="badge-coral">Our Story</span>
+            <h1 class="font-heading font-black text-4xl sm:text-5xl text-gray-900 dark:text-white leading-tight">
+              Crafting Cherished Memories <span class="text-coral">Since 2018</span>
+            </h1>
+            <p class="text-gray-600 dark:text-gray-300 text-base leading-relaxed">
+              AuraGifts started as a small artisan workshop with a simple vision: to elevate gift-giving from simple physical objects into emotionally resonant keepsakes.
+            </p>
+            <p class="text-gray-600 dark:text-gray-300 text-sm leading-relaxed">
+              Today, our team of dedicated woodworkers, engravers, and calligraphers create thousands of custom handcrafted products every year—each lovingly customized with individual names, dates, and personal stories.
+            </p>
+          </div>
+
+          <div class="lg:col-span-6">
+            <div class="rounded-3xl overflow-hidden shadow-2xl border-4 border-white dark:border-gray-800">
+              <img src="images/about_store.png" alt="AuraGifts Boutique Interior" class="w-full h-[380px] object-cover hover:scale-105 transition-transform duration-700">
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. MISSION & VALUES -->
+    <section class="py-16 bg-white dark:bg-gray-900">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        
+        <div class="text-center max-w-2xl mx-auto mb-14">
+          <span class="badge-forest mb-2 inline-block">Guiding Principles</span>
+          <h2 class="font-heading font-extrabold text-3xl sm:text-4xl text-gray-900 dark:text-white">Mission & Core Values</h2>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+          
+          <div class="glass-panel rounded-3xl p-8 card-hover border border-gray-100 dark:border-gray-800 text-center space-y-4">
+            <div class="w-16 h-16 mx-auto rounded-2xl bg-coral/15 text-coral flex items-center justify-center text-2xl">
+              <i class="fa-solid fa-heart-pulse"></i>
+            </div>
+            <h3 class="font-heading font-bold text-xl text-gray-900 dark:text-white">Emotional Meaning</h3>
+            <p class="text-xs text-gray-500 dark:text-gray-400 leading-relaxed">We believe a gift should carry deep personal sentiment. Every inscription is handled with extreme care and respect for your milestone moment.</p>
+          </div>
+
+          <div class="glass-panel rounded-3xl p-8 card-hover border border-gray-100 dark:border-gray-800 text-center space-y-4">
+            <div class="w-16 h-16 mx-auto rounded-2xl bg-forest/15 text-forest dark:text-emerald-400 flex items-center justify-center text-2xl">
+              <i class="fa-solid fa-hammer"></i>
+            </div>
+            <h3 class="font-heading font-bold text-xl text-gray-900 dark:text-white">Artisan Excellence</h3>
+            <p class="text-xs text-gray-500 dark:text-gray-400 leading-relaxed">We pair old-world woodworking craftsmanship with precision modern laser technology to achieve flawless detail and durability.</p>
+          </div>
+
+          <div class="glass-panel rounded-3xl p-8 card-hover border border-gray-100 dark:border-gray-800 text-center space-y-4">
+            <div class="w-16 h-16 mx-auto rounded-2xl bg-amber-500/15 text-amber-500 flex items-center justify-center text-2xl">
+              <i class="fa-solid fa-leaf"></i>
+            </div>
+            <h3 class="font-heading font-bold text-xl text-gray-900 dark:text-white">Sustainable Materials</h3>
+            <p class="text-xs text-gray-500 dark:text-gray-400 leading-relaxed">We source 100% FSC-certified sustainable hardwoods, organic soy candle waxes, and recyclable packaging materials for all items.</p>
+          </div>
+
+        </div>
+
+      </div>
+    </section>
+
+    <!-- 3. OUR CRAFTSMANSHIP SHOWCASE -->
+    <section class="py-16 bg-cream/70 dark:bg-gray-950">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+          
+          <div class="lg:col-span-6">
+            <div class="rounded-3xl overflow-hidden shadow-xl border-4 border-white dark:border-gray-800">
+              <img src="images/craftsmanship.png" alt="Hand Engraving Process" class="w-full h-[360px] object-cover">
+            </div>
+          </div>
+
+          <div class="lg:col-span-6 space-y-6">
+            <span class="badge-coral">Behind The Scenes</span>
+            <h2 class="font-heading font-extrabold text-3xl sm:text-4xl text-gray-900 dark:text-white">The Art of Handcrafting</h2>
+            <p class="text-gray-600 dark:text-gray-300 text-sm leading-relaxed">
+              Before any wooden keepsake box or crystal wine glass leaves our atelier, it undergoes a 5-point quality inspection. Our craftsmen select raw solid walnut, sand the wood grain by hand, apply protective natural wax oils, and perform precision laser etching.
+            </p>
+            <div class="grid grid-cols-2 gap-4 pt-2">
+              <div class="p-4 rounded-2xl bg-white dark:bg-gray-800 border border-gray-100 dark:border-gray-700">
+                <span class="font-heading font-bold text-2xl text-coral block">50+</span>
+                <span class="text-xs text-gray-500 dark:text-gray-400">Master Artisans</span>
+              </div>
+              <div class="p-4 rounded-2xl bg-white dark:bg-gray-800 border border-gray-100 dark:border-gray-700">
+                <span class="font-heading font-bold text-2xl text-forest dark:text-emerald-400 block">100%</span>
+                <span class="text-xs text-gray-500 dark:text-gray-400">Inspection Passed</span>
+              </div>
+            </div>
+          </div>
+
+        </div>
+
+      </div>
+    </section>
+
+    <!-- 4. MEET OUR TEAM -->
+    <section class="py-20 bg-white dark:bg-gray-900">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        
+        <div class="text-center max-w-2xl mx-auto mb-14">
+          <span class="badge-forest mb-2 inline-block">The People Behind AuraGifts</span>
+          <h2 class="font-heading font-extrabold text-3xl sm:text-4xl text-gray-900 dark:text-white">Meet Our Master Craftsmen</h2>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8">
+          
+          <div class="glass-panel rounded-3xl p-6 text-center card-hover border border-gray-100 dark:border-gray-800">
+            <img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=400&q=80" alt="Elena Rostova" class="w-28 h-28 mx-auto rounded-full object-cover ring-4 ring-coral/20 mb-4">
+            <h3 class="font-heading font-bold text-lg text-gray-900 dark:text-white">Elena Rostova</h3>
+            <p class="text-xs text-coral font-semibold">Founder & Creative Director</p>
+            <p class="text-xs text-gray-500 dark:text-gray-400 mt-3">Over 12 years of luxury gift curation and studio design experience.</p>
+          </div>
+
+          <div class="glass-panel rounded-3xl p-6 text-center card-hover border border-gray-100 dark:border-gray-800">
+            <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=400&q=80" alt="Marcus Sterling" class="w-28 h-28 mx-auto rounded-full object-cover ring-4 ring-forest/20 mb-4">
+            <h3 class="font-heading font-bold text-lg text-gray-900 dark:text-white">Marcus Sterling</h3>
+            <p class="text-xs text-forest dark:text-emerald-400 font-semibold">Master Wood Carver & Engraver</p>
+            <p class="text-xs text-gray-500 dark:text-gray-400 mt-3">Specializes in solid oak laser etching and vintage music box mechanisms.</p>
+          </div>
+
+          <div class="glass-panel rounded-3xl p-6 text-center card-hover border border-gray-100 dark:border-gray-800">
+            <img src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?auto=format&fit=crop&w=400&q=80" alt="Sophia Lin" class="w-28 h-28 mx-auto rounded-full object-cover ring-4 ring-amber-500/20 mb-4">
+            <h3 class="font-heading font-bold text-lg text-gray-900 dark:text-white">Sophia Lin</h3>
+            <p class="text-xs text-amber-500 font-semibold">Head Packaging & Calligrapher</p>
+            <p class="text-xs text-gray-500 dark:text-gray-400 mt-3">Creates hand-written wax-sealed cards and velvet hamper arrangements.</p>
+          </div>
+
+        </div>
+
+      </div>
+    </section>
+
+    <!-- 5. STORE GALLERY -->
+    <section class="py-16 bg-cream/50 dark:bg-gray-950">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        
+        <div class="text-center max-w-2xl mx-auto mb-12">
+          <span class="badge-coral mb-2 inline-block">Visual Tour</span>
+          <h2 class="font-heading font-extrabold text-3xl sm:text-4xl text-gray-900 dark:text-white">Studio & Workshop Gallery</h2>
+        </div>
+
+        <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
+          <div class="rounded-2xl overflow-hidden shadow-md h-48 border border-gray-100 dark:border-gray-800">
+            <img src="images/about_store.png" class="w-full h-full object-cover hover:scale-110 transition-transform duration-500">
+          </div>
+          <div class="rounded-2xl overflow-hidden shadow-md h-48 border border-gray-100 dark:border-gray-800">
+            <img src="images/craftsmanship.png" class="w-full h-full object-cover hover:scale-110 transition-transform duration-500">
+          </div>
+          <div class="rounded-2xl overflow-hidden shadow-md h-48 border border-gray-100 dark:border-gray-800">
+            <img src="images/gift_wrapping.png" class="w-full h-full object-cover hover:scale-110 transition-transform duration-500">
+          </div>
+          <div class="rounded-2xl overflow-hidden shadow-md h-48 border border-gray-100 dark:border-gray-800">
+            <img src="images/hero_banner.png" class="w-full h-full object-cover hover:scale-110 transition-transform duration-500">
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="bg-gray-900 text-gray-300 pt-16 pb-8 border-t border-gray-800">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-10 pb-12 border-b border-gray-800">
+        <div class="lg:col-span-2 space-y-4">
+          <div class="flex items-center gap-2.5"><div class="w-10 h-10 rounded-xl bg-coral flex items-center justify-center text-white"><i class="fa-solid fa-gift"></i></div><span class="font-heading font-extrabold text-2xl text-white">Aura<span class="text-coral">Gifts</span></span></div>
+          <p class="text-xs text-gray-400 leading-relaxed">Handcrafted personalized gifts, custom engravings, and authentic souvenirs.</p>
+        </div>
+        <div>
+          <h4 class="font-heading font-bold text-white text-sm mb-4 uppercase">Quick Links</h4>
+          <ul class="space-y-2.5 text-xs">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="shop.html">Shop Catalog</a></li>
+            <li><a href="personalization.html">Personalization</a></li>
+            <li><a href="about.html">About</a></li>
+            <li><a href="contact.html">Contact</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4 class="font-heading font-bold text-white text-sm mb-4 uppercase">Categories</h4>
+          <ul class="space-y-2.5 text-xs">
+            <li><a href="shop.html?category=Birthday">Birthday</a></li>
+            <li><a href="shop.html?category=Anniversary">Anniversary</a></li>
+            <li><a href="shop.html?category=Wedding">Wedding</a></li>
+            <li><a href="shop.html?category=Festival">Festival</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4 class="font-heading font-bold text-white text-sm mb-4 uppercase">Socials</h4>
+          <div class="flex gap-3"><a href="#" class="w-8 h-8 rounded-full bg-gray-800 flex items-center justify-center"><i class="fa-brands fa-facebook-f text-xs"></i></a><a href="#" class="w-8 h-8 rounded-full bg-gray-800 flex items-center justify-center"><i class="fa-brands fa-instagram text-xs"></i></a></div>
+        </div>
+      </div>
+      <div class="pt-8 text-center text-xs text-gray-500">&copy; 2026 AuraGifts Inc. All rights reserved.</div>
+    </div>
+  </footer>
+
+  <!-- DRAWERS & MODALS -->
+  <div id="cart-drawer" class="hidden fixed inset-0 z-50 overflow-hidden"><div class="absolute inset-0 bg-black/40" id="close-cart-drawer"></div><div class="fixed inset-y-0 right-0 max-w-full flex pl-10"><div class="w-screen max-w-md bg-white dark:bg-gray-900 p-6 flex flex-col justify-between"><div class="flex items-center justify-between pb-4 border-b border-gray-100 dark:border-gray-800"><h3 class="font-bold text-lg">Cart</h3></div><div id="cart-items-container" class="mt-4 max-h-[60vh] overflow-y-auto"></div><div class="pt-4 border-t"><div class="flex justify-between font-bold"><span>Total</span><span id="cart-total">$0.00</span></div></div></div></div></div>
+  <div id="wishlist-drawer" class="hidden fixed inset-0 z-50 overflow-hidden"><div class="absolute inset-0 bg-black/40" id="close-wishlist-drawer"></div><div class="fixed inset-y-0 right-0 max-w-full flex pl-10"><div class="w-screen max-w-md bg-white dark:bg-gray-900 p-6"><div id="wishlist-items-container"></div></div></div></div>
+  <div id="quick-view-modal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4"><div class="fixed inset-0 bg-black/60" id="close-quick-view"></div><div class="relative bg-white dark:bg-gray-900 rounded-3xl p-6 max-w-3xl w-full z-10"><div id="quick-view-content"></div></div></div>
+  <button id="back-to-top" class="fixed bottom-6 left-6 z-40 p-3.5 rounded-full bg-forest text-white shadow-xl opacity-0 pointer-events-none hover:bg-coral transition-all"><i class="fa-solid fa-arrow-up"></i></button>
+
+  <script src="js/products.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>

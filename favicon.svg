@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64">
+  <defs>
+    <linearGradient id="faviconGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FF6B6B" />
+      <stop offset="100%" stop-color="#F59E0B" />
+    </linearGradient>
+  </defs>
+  <!-- Rounded Box Background -->
+  <rect x="2" y="2" width="60" height="60" rx="18" fill="url(#faviconGrad)" />
+  
+  <!-- Gift Box Body -->
+  <rect x="14" y="26" width="36" height="24" rx="4" fill="#FFFFFF" opacity="0.95" />
+  <rect x="11" y="20" width="42" height="8" rx="3" fill="#FFFFFF" />
+  
+  <!-- Vertical Ribbon -->
+  <rect x="29" y="20" width="6" height="30" fill="#2F5D50" />
+  
+  <!-- Horizontal Ribbon -->
+  <rect x="11" y="22" width="42" height="4" fill="#2F5D50" opacity="0.3" />
+  
+  <!-- Ribbon Bow Top -->
+  <path d="M 26 14 C 20 8, 14 16, 29 19 C 31 16, 44 8, 38 14 C 34 18, 29 20, 26 14 Z" fill="#2F5D50" />
+  <circle cx="32" cy="19" r="2.5" fill="#FF6B6B" />
+</svg>
