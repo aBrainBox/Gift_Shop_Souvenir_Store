@@ -124,20 +124,6 @@ const PRODUCTS_DATA = [
     badge: 'New',
     isPersonalized: true,
     description: 'Weighted brass body fountain pen with gold nib and custom laser name engraving in a presentation gift box.'
-  },
-  {
-    id: 'prod-10',
-    name: 'Artisan Embroidered Floral Hoop Souvenir',
-    category: 'Souvenirs',
-    occasion: 'Wedding',
-    price: 29.99,
-    originalPrice: 38.00,
-    rating: 4.88,
-    reviewsCount: 52,
-    image: 'https://images.unsplash.com/photo-1579783902614-a3fb3927b675?auto=format&fit=crop&w=800&q=80',
-    badge: 'Handmade',
-    isPersonalized: true,
-    description: 'Hand-stitched cotton linen embroidery hoop featuring customizable couple names and wildflower accents.'
   }
 ];
 
