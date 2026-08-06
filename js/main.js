@@ -380,7 +380,7 @@ function renderFeaturedProducts() {
 
 function createProductCardHTML(p) {
   return `
-    <div class="glass-panel rounded-3xl overflow-hidden card-hover flex flex-col justify-between group relative border border-gray-100 dark:border-gray-800">
+    <div class="glass-panel rounded-3xl overflow-hidden card-hover flex flex-col justify-between group relative border border-gray-100 dark:border-gray-800 sm:[&:last-child:nth-child(odd)]:col-span-2 lg:[&:last-child:nth-child(odd)]:col-span-1 sm:[&:last-child:nth-child(odd)]:w-[calc(50%-0.75rem)] lg:[&:last-child:nth-child(odd)]:w-full sm:[&:last-child:nth-child(odd)]:mx-auto lg:[&:last-child:nth-child(odd)]:mx-0">
       <div class="relative overflow-hidden aspect-square">
         <img src="${p.image}" alt="${p.name}" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105">
         <div class="absolute top-4 left-4 z-10">
