@@ -36,7 +36,7 @@ const PRODUCTS_DATA = [
     originalPrice: 49.99,
     rating: 4.7,
     reviewsCount: 65,
-    image: 'https://images.unsplash.com/photo-1514432324607-a09d9b4aefdd?auto=format&fit=crop&w=800&q=80',
+    image: 'images/ceramic_mugs.png',
     badge: 'Handmade',
     isPersonalized: true,
     description: 'Pairs of rustic ceramic mugs with customized initials stamped on the handles. Microwave & dishwasher safe.'
@@ -92,7 +92,7 @@ const PRODUCTS_DATA = [
     originalPrice: 40.00,
     rating: 4.75,
     reviewsCount: 76,
-    image: 'https://images.unsplash.com/photo-1513151233558-d860c5398176?auto=format&fit=crop&w=800&q=80',
+    image: 'images/music_box.png',
     badge: 'Unique',
     isPersonalized: true,
     description: 'Custom melody wooden music box with customized inner lid inscription and hand-crank movement.'
@@ -106,7 +106,7 @@ const PRODUCTS_DATA = [
     originalPrice: 50.00,
     rating: 4.98,
     reviewsCount: 312,
-    image: 'https://images.unsplash.com/photo-1518709268805-4e9042af9f23?auto=format&fit=crop&w=800&q=80',
+    image: 'images/star_map_plaque.png',
     badge: 'Trending',
     isPersonalized: true,
     description: 'Exact astronomical star alignment from your special date and city, UV printed on thick crystal acrylic.'
@@ -120,7 +120,7 @@ const PRODUCTS_DATA = [
     originalPrice: 60.00,
     rating: 4.65,
     reviewsCount: 45,
-    image: 'https://images.unsplash.com/photo-1583485088034-697b5bc54ccd?auto=format&fit=crop&w=800&q=80',
+    image: 'images/fountain_pen_set.png',
     badge: 'New',
     isPersonalized: true,
     description: 'Weighted brass body fountain pen with gold nib and custom laser name engraving in a presentation gift box.'
