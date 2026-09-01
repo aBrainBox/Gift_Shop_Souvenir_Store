@@ -148,7 +148,7 @@
     
     <!-- PAGE BREADCRUMB & HEADER -->
     <section class="relative py-16 lg:py-24 bg-cover bg-center border-b border-gray-100 dark:border-gray-800" style="background-image: url('https://picsum.photos/seed/shophero/1920/600');">
-      <div class="absolute inset-0 bg-cream/20 dark:bg-gray-950/40"></div>
+        <div class="absolute inset-0 bg-cream/80 dark:bg-gray-950/60"></div>
       <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div class="max-w-3xl mx-auto text-center">
           <div class="flex items-center justify-center gap-2 text-xs font-bold text-gray-600 dark:text-gray-300 mb-4 uppercase tracking-wider">
@@ -245,16 +245,10 @@
               <!-- Dynamically populated by JS -->
             </div>
 
-            <!-- PAGINATION -->
-            <div class="pt-8 border-t border-gray-100 dark:border-gray-800 flex items-center justify-center gap-2">
-              <button class="w-9 h-9 rounded-full bg-cream dark:bg-gray-800 text-gray-500 hover:bg-coral hover:text-white text-xs font-bold flex items-center justify-center transition-colors">
-                <i class="fa-solid fa-chevron-left"></i>
-              </button>
-              <button class="w-9 h-9 rounded-full bg-coral text-white text-xs font-bold flex items-center justify-center">1</button>
-              <button class="w-9 h-9 rounded-full bg-cream dark:bg-gray-800 text-gray-700 dark:text-gray-300 hover:bg-coral hover:text-white text-xs font-bold flex items-center justify-center transition-colors">2</button>
-              <button class="w-9 h-9 rounded-full bg-cream dark:bg-gray-800 text-gray-500 hover:bg-coral hover:text-white text-xs font-bold flex items-center justify-center transition-colors">
-                <i class="fa-solid fa-chevron-right"></i>
-              </button>
+              <!-- PAGINATION -->
+              <div id="shop-pagination" class="pt-8 border-t border-gray-100 dark:border-gray-800 flex items-center justify-center gap-2">
+              </div>
+
             </div>
 
           </div>
