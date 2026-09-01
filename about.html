@@ -63,22 +63,31 @@
             <i class="fa-solid fa-bag-shopping text-lg"></i>
             <span class="cart-count-badge hidden absolute -top-1 -right-1 w-5 h-5 rounded-full bg-forest text-white text-[10px] font-bold flex items-center justify-center shadow-sm">0</span>
           </button>
-          <button class="theme-toggle-btn p-2.5 rounded-full hover:bg-gray-100 dark:hover:bg-gray-800 text-amber-500 dark:text-yellow-300 transition-colors" title="Toggle Theme">
+
+          <!-- Theme Toggle (Hidden on Mobile) -->
+          <button class="theme-toggle-btn hidden sm:block p-2.5 rounded-full hover:bg-gray-100 dark:hover:bg-gray-800 text-amber-500 dark:text-yellow-300 transition-colors" title="Toggle Theme">
             <i class="fa-solid fa-sun dark:hidden text-lg"></i>
             <i class="fa-solid fa-moon hidden dark:block text-lg"></i>
           </button>
-          <button class="rtl-toggle-btn p-2.5 rounded-full hover:bg-gray-100 dark:hover:bg-gray-800 text-forest dark:text-emerald-400 transition-colors" title="Toggle Layout Direction"><i class="fa-solid fa-right-left text-lg"></i></button>
+
+          <!-- RTL Toggle (Hidden on Mobile) -->
+          <button class="rtl-toggle-btn hidden sm:block p-2.5 rounded-full hover:bg-gray-100 dark:hover:bg-gray-800 text-forest dark:text-emerald-400 transition-colors" title="Toggle Layout Direction">
+            <i class="fa-solid fa-right-left text-lg"></i>
+          </button>
+
+          <!-- Sign Up CTA Button -->
           <a href="signup.html" class="hidden sm:inline-flex btn-coral px-5 py-2 text-xs font-bold shadow-md hover:scale-105 transition-all">
             Sign Up
           </a>
+          
           <button id="mobile-menu-btn" class="md:hidden p-2.5 rounded-full hover:bg-gray-100 dark:hover:bg-gray-800 text-gray-700 dark:text-gray-200" title="Open Menu"><i class="fa-solid fa-bars text-xl"></i></button>
         </div>
       </div>
     </div>
   </header>
 
-  <!-- Mobile Drawer -->
-  <div id="mobile-drawer" class="fixed inset-0 z-50 transform translate-x-full transition-transform duration-300 md:hidden">
+  <!-- Mobile Slide-over Drawer -->
+  <div id="mobile-drawer" class="fixed inset-0 z-50 transform translate-x-full transition-transform duration-300 ease-in-out md:hidden">
     <div class="fixed inset-0 bg-black/40 backdrop-blur-sm" id="close-mobile-menu"></div>
     <div class="relative ml-auto w-4/5 max-w-sm h-full bg-white dark:bg-gray-900 shadow-2xl p-6 flex flex-col justify-between">
       <div>
@@ -112,6 +121,18 @@
         </nav>
       </div>
       <div class="pt-6 border-t border-gray-100 dark:border-gray-800 space-y-3">
+        <div class="flex items-center justify-between mb-4 px-2">
+          <span class="text-xs font-bold text-gray-500 uppercase">Preferences</span>
+          <div class="flex items-center gap-2">
+            <button class="theme-toggle-btn p-2 rounded-full bg-gray-100 dark:bg-gray-800 text-amber-500 dark:text-yellow-300 transition-colors" title="Toggle Theme">
+              <i class="fa-solid fa-sun dark:hidden text-sm"></i>
+              <i class="fa-solid fa-moon hidden dark:block text-sm"></i>
+            </button>
+            <button class="rtl-toggle-btn p-2 rounded-full bg-gray-100 dark:bg-gray-800 text-forest dark:text-emerald-400 transition-colors" title="Toggle Layout Direction">
+              <i class="fa-solid fa-right-left text-sm"></i>
+            </button>
+          </div>
+        </div>
         <a href="login.html" class="w-full btn-outline-forest py-2.5 text-center text-sm font-semibold rounded-full block">Log In</a>
         <a href="signup.html" class="w-full btn-coral py-2.5 text-center text-sm font-semibold rounded-full block">Sign Up</a>
       </div>
@@ -122,7 +143,7 @@
     
     <!-- 1. STORE STORY HERO -->
     <section class="relative py-20 lg:py-32 bg-cover bg-center text-center" style="background-image: url('images/about_store.png');">
-      <div class="absolute inset-0 bg-cream/85 dark:bg-gray-950/85 backdrop-blur-[2px]"></div>
+      <div class="absolute inset-0 bg-cream/20 dark:bg-gray-950/40"></div>
       <div class="relative z-10 max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 space-y-6">
         <span class="badge-coral inline-block">Our Story</span>
         <h1 class="font-heading font-black text-4xl sm:text-5xl md:text-6xl text-gray-900 dark:text-white leading-tight">
@@ -185,7 +206,7 @@
           
           <div class="lg:col-span-6">
             <div class="rounded-3xl overflow-hidden shadow-xl border-4 border-white dark:border-gray-800">
-              <img src="images/craftsmanship.png" alt="Hand Engraving Process" class="w-full h-[360px] object-cover">
+              <img src="https://picsum.photos/seed/craft1/800/600" alt="Hand Engraving Process" class="w-full h-[360px] object-cover">
             </div>
           </div>
 
@@ -260,16 +281,16 @@
 
         <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
           <div class="rounded-2xl overflow-hidden shadow-md h-48 border border-gray-100 dark:border-gray-800">
-            <img src="images/about_store.png" class="w-full h-full object-cover hover:scale-110 transition-transform duration-500">
+            <img src="https://picsum.photos/seed/gallery1/600/400" class="w-full h-full object-cover hover:scale-110 transition-transform duration-500">
           </div>
           <div class="rounded-2xl overflow-hidden shadow-md h-48 border border-gray-100 dark:border-gray-800">
-            <img src="images/craftsmanship.png" class="w-full h-full object-cover hover:scale-110 transition-transform duration-500">
+            <img src="https://picsum.photos/seed/gallery2/600/400" class="w-full h-full object-cover hover:scale-110 transition-transform duration-500">
           </div>
           <div class="rounded-2xl overflow-hidden shadow-md h-48 border border-gray-100 dark:border-gray-800">
-            <img src="images/gift_wrapping.png" class="w-full h-full object-cover hover:scale-110 transition-transform duration-500">
+            <img src="https://picsum.photos/seed/gallery3/600/400" class="w-full h-full object-cover hover:scale-110 transition-transform duration-500">
           </div>
           <div class="rounded-2xl overflow-hidden shadow-md h-48 border border-gray-100 dark:border-gray-800">
-            <img src="images/hero_banner.png" class="w-full h-full object-cover hover:scale-110 transition-transform duration-500">
+            <img src="https://picsum.photos/seed/gallery4/600/400" class="w-full h-full object-cover hover:scale-110 transition-transform duration-500">
           </div>
         </div>
 

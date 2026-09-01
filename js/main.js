@@ -71,6 +71,7 @@ function initHeaderAndMobileNav() {
   const mobileMenuBtn = document.getElementById('mobile-menu-btn');
   const closeMobileMenuBtn = document.getElementById('close-mobile-menu');
   const mobileDrawer = document.getElementById('mobile-drawer');
+  const xButton = document.querySelector('#mobile-drawer .fa-xmark')?.closest('button');
 
   if (mobileMenuBtn && mobileDrawer) {
     mobileMenuBtn.addEventListener('click', () => {
@@ -79,15 +80,21 @@ function initHeaderAndMobileNav() {
     });
   }
 
+  const closeMenu = () => {
+    const isRtl = document.documentElement.dir === 'rtl';
+    if (isRtl) {
+      mobileDrawer.classList.add('-translate-x-full');
+    } else {
+      mobileDrawer.classList.add('translate-x-full');
+    }
+  };
+
   if (closeMobileMenuBtn && mobileDrawer) {
-    closeMobileMenuBtn.addEventListener('click', () => {
-      const isRtl = document.documentElement.dir === 'rtl';
-      if (isRtl) {
-        mobileDrawer.classList.add('-translate-x-full');
-      } else {
-        mobileDrawer.classList.add('translate-x-full');
-      }
-    });
+    closeMobileMenuBtn.addEventListener('click', closeMenu);
+  }
+  
+  if (xButton && mobileDrawer) {
+    xButton.addEventListener('click', closeMenu);
   }
 }
 

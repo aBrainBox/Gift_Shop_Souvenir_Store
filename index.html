@@ -94,14 +94,14 @@
             <span class="cart-count-badge hidden absolute -top-1 -right-1 w-5 h-5 rounded-full bg-forest text-white text-[10px] font-bold flex items-center justify-center shadow-sm">0</span>
           </button>
 
-          <!-- Theme Toggle -->
-          <button class="theme-toggle-btn p-2.5 rounded-full hover:bg-gray-100 dark:hover:bg-gray-800 text-amber-500 dark:text-yellow-300 transition-colors" title="Toggle Theme">
+          <!-- Theme Toggle (Hidden on Mobile) -->
+          <button class="theme-toggle-btn hidden sm:block p-2.5 rounded-full hover:bg-gray-100 dark:hover:bg-gray-800 text-amber-500 dark:text-yellow-300 transition-colors" title="Toggle Theme">
             <i class="fa-solid fa-sun dark:hidden text-lg"></i>
             <i class="fa-solid fa-moon hidden dark:block text-lg"></i>
           </button>
 
-          <!-- RTL Toggle -->
-          <button class="rtl-toggle-btn p-2.5 rounded-full hover:bg-gray-100 dark:hover:bg-gray-800 text-forest dark:text-emerald-400 transition-colors" title="Toggle Layout Direction">
+          <!-- RTL Toggle (Hidden on Mobile) -->
+          <button class="rtl-toggle-btn hidden sm:block p-2.5 rounded-full hover:bg-gray-100 dark:hover:bg-gray-800 text-forest dark:text-emerald-400 transition-colors" title="Toggle Layout Direction">
             <i class="fa-solid fa-right-left text-lg"></i>
           </button>
 
@@ -158,6 +158,18 @@
         </nav>
       </div>
       <div class="pt-6 border-t border-gray-100 dark:border-gray-800 space-y-3">
+        <div class="flex items-center justify-between mb-4 px-2">
+          <span class="text-xs font-bold text-gray-500 uppercase">Preferences</span>
+          <div class="flex items-center gap-2">
+            <button class="theme-toggle-btn p-2 rounded-full bg-gray-100 dark:bg-gray-800 text-amber-500 dark:text-yellow-300 transition-colors" title="Toggle Theme">
+              <i class="fa-solid fa-sun dark:hidden text-sm"></i>
+              <i class="fa-solid fa-moon hidden dark:block text-sm"></i>
+            </button>
+            <button class="rtl-toggle-btn p-2 rounded-full bg-gray-100 dark:bg-gray-800 text-forest dark:text-emerald-400 transition-colors" title="Toggle Layout Direction">
+              <i class="fa-solid fa-right-left text-sm"></i>
+            </button>
+          </div>
+        </div>
         <a href="login.html" class="w-full btn-outline-forest py-2.5 text-center text-sm font-semibold rounded-full block">Log In</a>
         <a href="signup.html" class="w-full btn-coral py-2.5 text-center text-sm font-semibold rounded-full block">Sign Up</a>
       </div>
@@ -184,10 +196,10 @@
               Explore bespoke engraved wooden boxes, custom photo frames, luxury festive hampers, and artisanal souvenirs crafted to bring pure joy to your loved ones.
             </p>
             <div class="flex flex-wrap items-center justify-center lg:justify-start gap-4 pt-2">
-              <a href="shop.html" class="btn-coral text-base font-bold px-8 py-3.5 shadow-lg shadow-coral/30">
+              <a href="shop.html" class="btn-coral text-base font-bold px-8 py-3.5 shadow-lg shadow-coral/30 w-full sm:w-[220px] flex items-center justify-center gap-2">
                 <i class="fa-solid fa-bag-shopping"></i> Shop Now
               </a>
-              <a href="personalization.html" class="btn-outline-forest text-base font-bold px-8 py-3.5">
+              <a href="personalization.html" class="btn-outline-forest text-base font-bold px-8 py-3.5 w-full sm:w-[220px] flex items-center justify-center gap-2">
                 <i class="fa-solid fa-wand-magic-sparkles"></i> Customize Gift
               </a>
             </div>
@@ -326,9 +338,93 @@
           </a>
         </div>
 
-        <!-- Rendered dynamically by main.js -->
-        <div id="featured-products-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8">
-          <!-- JS fills product cards here -->
+        <!-- Hardcoded unique products to avoid duplicating shop page catalog -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8">
+          <!-- Item 1 -->
+          <div class="glass-panel rounded-3xl p-4 md:p-5 card-hover shadow-md border border-gray-100 dark:border-gray-800 flex flex-col relative group">
+            <div class="relative w-full h-60 rounded-2xl overflow-hidden mb-4 bg-gray-100 dark:bg-gray-800">
+              <span class="absolute top-3 left-3 bg-coral/90 text-white text-[10px] font-bold uppercase tracking-wider px-2 py-1 rounded-full z-10 shadow-sm backdrop-blur-sm">TRENDING</span>
+              <img src="https://picsum.photos/seed/homeprod1/600/400" alt="Rose Gold Planner" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105">
+            </div>
+            <div class="flex flex-col flex-grow">
+              <p class="text-xs text-gray-500 font-semibold mb-1 uppercase tracking-wide">Stationery</p>
+              <h3 class="font-heading font-bold text-lg text-gray-900 dark:text-white mb-2 line-clamp-2">Rose Gold Leather Planner</h3>
+              <div class="mt-auto flex items-center justify-between pt-4 border-t border-gray-100 dark:border-gray-800">
+                <span class="font-bold text-gray-900 dark:text-white">$45.00</span>
+                <button class="bg-forest text-white text-xs font-bold py-1.5 px-4 rounded-full hover:bg-forest-dark transition-colors">View Details</button>
+              </div>
+            </div>
+          </div>
+          <!-- Item 2 -->
+          <div class="glass-panel rounded-3xl p-4 md:p-5 card-hover shadow-md border border-gray-100 dark:border-gray-800 flex flex-col relative group">
+            <div class="relative w-full h-60 rounded-2xl overflow-hidden mb-4 bg-gray-100 dark:bg-gray-800">
+              <img src="https://picsum.photos/seed/homeprod2/600/400" alt="Custom Sign" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105">
+            </div>
+            <div class="flex flex-col flex-grow">
+              <p class="text-xs text-gray-500 font-semibold mb-1 uppercase tracking-wide">Home Decor</p>
+              <h3 class="font-heading font-bold text-lg text-gray-900 dark:text-white mb-2 line-clamp-2">Engraved Oak Welcome Sign</h3>
+              <div class="mt-auto flex items-center justify-between pt-4 border-t border-gray-100 dark:border-gray-800">
+                <span class="font-bold text-gray-900 dark:text-white">$85.00</span>
+                <button class="bg-forest text-white text-xs font-bold py-1.5 px-4 rounded-full hover:bg-forest-dark transition-colors">View Details</button>
+              </div>
+            </div>
+          </div>
+          <!-- Item 3 -->
+          <div class="glass-panel rounded-3xl p-4 md:p-5 card-hover shadow-md border border-gray-100 dark:border-gray-800 flex flex-col relative group">
+            <div class="relative w-full h-60 rounded-2xl overflow-hidden mb-4 bg-gray-100 dark:bg-gray-800">
+              <img src="https://picsum.photos/seed/homeprod3/600/400" alt="Jewelry Box" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105">
+            </div>
+            <div class="flex flex-col flex-grow">
+              <p class="text-xs text-gray-500 font-semibold mb-1 uppercase tracking-wide">Souvenirs</p>
+              <h3 class="font-heading font-bold text-lg text-gray-900 dark:text-white mb-2 line-clamp-2">Velvet-Lined Glass Jewelry Box</h3>
+              <div class="mt-auto flex items-center justify-between pt-4 border-t border-gray-100 dark:border-gray-800">
+                <span class="font-bold text-gray-900 dark:text-white">$65.00</span>
+                <button class="bg-forest text-white text-xs font-bold py-1.5 px-4 rounded-full hover:bg-forest-dark transition-colors">View Details</button>
+              </div>
+            </div>
+          </div>
+          <!-- Item 4 -->
+          <div class="glass-panel rounded-3xl p-4 md:p-5 card-hover shadow-md border border-gray-100 dark:border-gray-800 flex flex-col relative group">
+            <div class="relative w-full h-60 rounded-2xl overflow-hidden mb-4 bg-gray-100 dark:bg-gray-800">
+              <img src="https://picsum.photos/seed/homeprod4/600/400" alt="Flask" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105">
+            </div>
+            <div class="flex flex-col flex-grow">
+              <p class="text-xs text-gray-500 font-semibold mb-1 uppercase tracking-wide">Accessories</p>
+              <h3 class="font-heading font-bold text-lg text-gray-900 dark:text-white mb-2 line-clamp-2">Matte Black Engraved Flask Set</h3>
+              <div class="mt-auto flex items-center justify-between pt-4 border-t border-gray-100 dark:border-gray-800">
+                <span class="font-bold text-gray-900 dark:text-white">$40.00</span>
+                <button class="bg-forest text-white text-xs font-bold py-1.5 px-4 rounded-full hover:bg-forest-dark transition-colors">View Details</button>
+              </div>
+            </div>
+          </div>
+          <!-- Item 5 -->
+          <div class="glass-panel rounded-3xl p-4 md:p-5 card-hover shadow-md border border-gray-100 dark:border-gray-800 flex flex-col relative group">
+            <div class="relative w-full h-60 rounded-2xl overflow-hidden mb-4 bg-gray-100 dark:bg-gray-800">
+              <img src="https://picsum.photos/seed/homeprod5/600/400" alt="Serving Board" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105">
+            </div>
+            <div class="flex flex-col flex-grow">
+              <p class="text-xs text-gray-500 font-semibold mb-1 uppercase tracking-wide">Home Goods</p>
+              <h3 class="font-heading font-bold text-lg text-gray-900 dark:text-white mb-2 line-clamp-2">Monogrammed Slate Serving Board</h3>
+              <div class="mt-auto flex items-center justify-between pt-4 border-t border-gray-100 dark:border-gray-800">
+                <span class="font-bold text-gray-900 dark:text-white">$55.00</span>
+                <button class="bg-forest text-white text-xs font-bold py-1.5 px-4 rounded-full hover:bg-forest-dark transition-colors">View Details</button>
+              </div>
+            </div>
+          </div>
+          <!-- Item 6 -->
+          <div class="glass-panel rounded-3xl p-4 md:p-5 card-hover shadow-md border border-gray-100 dark:border-gray-800 flex flex-col relative group">
+            <div class="relative w-full h-60 rounded-2xl overflow-hidden mb-4 bg-gray-100 dark:bg-gray-800">
+              <img src="https://picsum.photos/seed/homeprod6/600/400" alt="Bath Set" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105">
+            </div>
+            <div class="flex flex-col flex-grow">
+              <p class="text-xs text-gray-500 font-semibold mb-1 uppercase tracking-wide">Spa Sets</p>
+              <h3 class="font-heading font-bold text-lg text-gray-900 dark:text-white mb-2 line-clamp-2">Organic Lavender Bath & Body Kit</h3>
+              <div class="mt-auto flex items-center justify-between pt-4 border-t border-gray-100 dark:border-gray-800">
+                <span class="font-bold text-gray-900 dark:text-white">$75.00</span>
+                <button class="bg-forest text-white text-xs font-bold py-1.5 px-4 rounded-full hover:bg-forest-dark transition-colors">View Details</button>
+              </div>
+            </div>
+          </div>
         </div>
 
       </div>

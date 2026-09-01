@@ -63,27 +63,41 @@
             <i class="fa-solid fa-bag-shopping text-lg"></i>
             <span class="cart-count-badge hidden absolute -top-1 -right-1 w-5 h-5 rounded-full bg-forest text-white text-[10px] font-bold flex items-center justify-center shadow-sm">0</span>
           </button>
-          <button class="theme-toggle-btn p-2.5 rounded-full hover:bg-gray-100 dark:hover:bg-gray-800 text-amber-500 dark:text-yellow-300 transition-colors" title="Toggle Theme">
+          <!-- Theme Toggle (Hidden on Mobile) -->
+          <button class="theme-toggle-btn hidden sm:block p-2.5 rounded-full hover:bg-gray-100 dark:hover:bg-gray-800 text-amber-500 dark:text-yellow-300 transition-colors" title="Toggle Theme">
             <i class="fa-solid fa-sun dark:hidden text-lg"></i>
             <i class="fa-solid fa-moon hidden dark:block text-lg"></i>
           </button>
-          <button class="rtl-toggle-btn p-2.5 rounded-full hover:bg-gray-100 dark:hover:bg-gray-800 text-forest dark:text-emerald-400 transition-colors" title="Toggle Layout Direction"><i class="fa-solid fa-right-left text-lg"></i></button>
+
+          <!-- RTL Toggle (Hidden on Mobile) -->
+          <button class="rtl-toggle-btn hidden sm:block p-2.5 rounded-full hover:bg-gray-100 dark:hover:bg-gray-800 text-forest dark:text-emerald-400 transition-colors" title="Toggle Layout Direction">
+            <i class="fa-solid fa-right-left text-lg"></i>
+          </button>
+
+          <!-- Sign Up CTA Button -->
           <a href="signup.html" class="hidden sm:inline-flex btn-coral px-5 py-2 text-xs font-bold shadow-md hover:scale-105 transition-all">
             Sign Up
           </a>
-          <button id="mobile-menu-btn" class="md:hidden p-2.5 rounded-full hover:bg-gray-100 dark:hover:bg-gray-800 text-gray-700 dark:text-gray-200" title="Open Menu"><i class="fa-solid fa-bars text-xl"></i></button>
+
+          <!-- Mobile Hamburger Menu Button -->
+          <button id="mobile-menu-btn" class="md:hidden p-2.5 rounded-full hover:bg-gray-100 dark:hover:bg-gray-800 text-gray-700 dark:text-gray-200" title="Open Menu">
+            <i class="fa-solid fa-bars text-xl"></i>
+          </button>
         </div>
       </div>
     </div>
   </header>
 
-  <!-- Mobile Drawer -->
-  <div id="mobile-drawer" class="fixed inset-0 z-50 transform translate-x-full transition-transform duration-300 md:hidden">
+  <!-- Mobile Slide-over Drawer -->
+  <div id="mobile-drawer" class="fixed inset-0 z-50 transform translate-x-full transition-transform duration-300 ease-in-out md:hidden">
     <div class="fixed inset-0 bg-black/40 backdrop-blur-sm" id="close-mobile-menu"></div>
     <div class="relative ml-auto w-4/5 max-w-sm h-full bg-white dark:bg-gray-900 shadow-2xl p-6 flex flex-col justify-between">
       <div>
         <div class="flex items-center justify-between mb-8 pb-4 border-b border-gray-100 dark:border-gray-800">
-          <div class="flex items-center gap-2"><i class="fa-solid fa-gift text-coral text-2xl"></i><span class="font-heading font-bold text-xl text-gray-900 dark:text-white">Aura</span></div>
+          <div class="flex items-center gap-2">
+            <i class="fa-solid fa-gift text-coral text-2xl"></i>
+            <span class="font-heading font-bold text-xl text-gray-900 dark:text-white">Aura</span>
+          </div>
           <button class="p-2 text-gray-500 hover:text-gray-900 dark:hover:text-white">
             <i class="fa-solid fa-xmark text-xl"></i>
           </button>
@@ -100,7 +114,7 @@
           <a href="about.html" class="text-gray-700 dark:text-gray-200 flex items-center gap-3 p-2 rounded-xl hover:bg-gray-100 dark:hover:bg-gray-800">
             <i class="fa-solid fa-circle-info"></i> About Us
           </a>
-          <a href="shop.html" class="text-coral flex items-center gap-3 p-2 rounded-xl bg-coral/10">
+          <a href="shop.html" class="text-gray-700 dark:text-gray-200 flex items-center gap-3 p-2 rounded-xl bg-coral/10 text-coral">
             <i class="fa-solid fa-store"></i> Shop Catalog
           </a>
           <a href="personalization.html" class="text-gray-700 dark:text-gray-200 flex items-center gap-3 p-2 rounded-xl hover:bg-gray-100 dark:hover:bg-gray-800">
@@ -112,6 +126,18 @@
         </nav>
       </div>
       <div class="pt-6 border-t border-gray-100 dark:border-gray-800 space-y-3">
+        <div class="flex items-center justify-between mb-4 px-2">
+          <span class="text-xs font-bold text-gray-500 uppercase">Preferences</span>
+          <div class="flex items-center gap-2">
+            <button class="theme-toggle-btn p-2 rounded-full bg-gray-100 dark:bg-gray-800 text-amber-500 dark:text-yellow-300 transition-colors" title="Toggle Theme">
+              <i class="fa-solid fa-sun dark:hidden text-sm"></i>
+              <i class="fa-solid fa-moon hidden dark:block text-sm"></i>
+            </button>
+            <button class="rtl-toggle-btn p-2 rounded-full bg-gray-100 dark:bg-gray-800 text-forest dark:text-emerald-400 transition-colors" title="Toggle Layout Direction">
+              <i class="fa-solid fa-right-left text-sm"></i>
+            </button>
+          </div>
+        </div>
         <a href="login.html" class="w-full btn-outline-forest py-2.5 text-center text-sm font-semibold rounded-full block">Log In</a>
         <a href="signup.html" class="w-full btn-coral py-2.5 text-center text-sm font-semibold rounded-full block">Sign Up</a>
       </div>
@@ -121,8 +147,8 @@
   <main class="flex-grow">
     
     <!-- PAGE BREADCRUMB & HEADER -->
-    <section class="relative py-16 lg:py-24 bg-cover bg-center border-b border-gray-100 dark:border-gray-800" style="background-image: url('images/hero_banner_2.png');">
-      <div class="absolute inset-0 bg-cream/85 dark:bg-gray-950/85 backdrop-blur-[2px]"></div>
+    <section class="relative py-16 lg:py-24 bg-cover bg-center border-b border-gray-100 dark:border-gray-800" style="background-image: url('https://picsum.photos/seed/shophero/1920/600');">
+      <div class="absolute inset-0 bg-cream/20 dark:bg-gray-950/40"></div>
       <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div class="max-w-3xl mx-auto text-center">
           <div class="flex items-center justify-center gap-2 text-xs font-bold text-gray-600 dark:text-gray-300 mb-4 uppercase tracking-wider">
@@ -165,7 +191,7 @@
               <!-- Category Filter -->
               <div>
                 <label class="block text-xs font-bold text-gray-700 dark:text-gray-300 mb-2 uppercase tracking-wider">Category</label>
-                <select id="shop-category-filter" class="w-full px-3 py-2 text-xs rounded-xl border border-gray-200 dark:border-gray-700 bg-cream dark:bg-gray-800 text-gray-900 dark:text-white focus:outline-none focus:border-coral font-medium">
+                <select id="shop-category-filter" class="w-full pl-3 pr-10 py-2 text-xs rounded-xl border border-gray-200 dark:border-gray-700 bg-cream dark:bg-gray-800 text-gray-900 dark:text-white focus:outline-none focus:border-coral font-medium">
                   <option value="all">All Categories</option>
                   <option value="Birthday Gifts">Birthday Gifts</option>
                   <option value="Anniversary Gifts">Anniversary Gifts</option>
@@ -179,7 +205,7 @@
               <!-- Occasion Filter -->
               <div>
                 <label class="block text-xs font-bold text-gray-700 dark:text-gray-300 mb-2 uppercase tracking-wider">Occasion</label>
-                <select id="shop-occasion-filter" class="w-full px-3 py-2 text-xs rounded-xl border border-gray-200 dark:border-gray-700 bg-cream dark:bg-gray-800 text-gray-900 dark:text-white focus:outline-none focus:border-coral font-medium">
+                <select id="shop-occasion-filter" class="w-full pl-3 pr-10 py-2 text-xs rounded-xl border border-gray-200 dark:border-gray-700 bg-cream dark:bg-gray-800 text-gray-900 dark:text-white focus:outline-none focus:border-coral font-medium">
                   <option value="all">All Occasions</option>
                   <option value="Birthday">Birthday</option>
                   <option value="Anniversary">Anniversary</option>
@@ -201,7 +227,7 @@
               <!-- Sort Dropdown -->
               <div>
                 <label class="block text-xs font-bold text-gray-700 dark:text-gray-300 mb-2 uppercase tracking-wider">Sort By</label>
-                <select id="shop-sort-filter" class="w-full px-3 py-2 text-xs rounded-xl border border-gray-200 dark:border-gray-700 bg-cream dark:bg-gray-800 text-gray-900 dark:text-white focus:outline-none focus:border-coral font-medium">
+                <select id="shop-sort-filter" class="w-full pl-3 pr-10 py-2 text-xs rounded-xl border border-gray-200 dark:border-gray-700 bg-cream dark:bg-gray-800 text-gray-900 dark:text-white focus:outline-none focus:border-coral font-medium">
                   <option value="default">Default Featured</option>
                   <option value="price-low">Price: Low to High</option>
                   <option value="price-high">Price: High to Low</option>
